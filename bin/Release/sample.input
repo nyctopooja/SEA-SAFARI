@@ -103,7 +103,7 @@ t
 # In adaptive grid mode, this number is how many thermal iterations
 # are run, this is only applied if the temperature is not 0
 #
-1000000
+100000
 
 # Range of the crystal to scatter off
 # Montecarlo mode ignores the step, and chainscat
@@ -165,7 +165,7 @@ t
 #
 # The third parameter is the type of inter-lattice forces to use
 #
-#   0 - default if not present, use einstien springs
+#   0 - default if not present, use einstein springs
 #   1 - Use springs between nearest neighbours
 #   2 - Use lennard Jones, in this case, 
 #       needs additional parameters after
@@ -269,7 +269,7 @@ f
 t 1.5 10 2
 
 # This line defines the surface face of the crystal to generate.
-# The first three parameters are nessisary, they are the 
+# The first three parameters are necessary, they are the 
 # miller indecies of the surface face of the crystal.
 # If the 4th parameter is t, then an existing crystal will be loaded.
 # The existing crystal needs to be in a file with extension "crys_in", with

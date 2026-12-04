@@ -428,14 +428,17 @@ void traj(Ion &ion, Lattice *lattice, bool &log, bool &xyz,
     // Lowest allowed time step
     const double dt_low = settings.DELLOW;
     // Highest allowed time step
-    const double dt_high = settings.DELT0;
+    double dt_high = settings.DELT0;
     // Ion mass
     const double mass_inv_2 = ion.atom->mass_inv_2;
+    const double mass_inv = ion.atom->mass_inv;
 
     // Time step, initialized at 0.1
     double dt = 0.1;
     // Magnitude squared of the ion momentum
     double psq;
+    // Speed of the ion
+    double ion_v;
 
     // exit conditions
 
@@ -486,6 +489,7 @@ void traj(Ion &ion, Lattice *lattice, bool &log, bool &xyz,
     // Some initial conditions.
     psq = sqr(ion.p);
     T = psq * mass_inv_2;
+    ion_v = sqrt(psq)*mass_inv;
     E1 = E2 = E3 = T;
 
     if (log)
@@ -546,6 +550,8 @@ void traj(Ion &ion, Lattice *lattice, bool &log, bool &xyz,
 start:
     // Reset this to 0.
     dr_max = 0;
+    // Adjust dt_high based on ion speed
+    dt_high = 1.0 / ion_v;
     // Find nearby lattice atoms
     if (settings.dynamicNeighbours)
     {
@@ -674,6 +680,7 @@ start:
     // Update kinetic energy.
     psq = sqr(ion.p);
     T = psq * mass_inv_2;
+    ion_v = sqrt(psq)*mass_inv;
 
     // Update energy trackers, propogate them backwards.
     E3 = E2;
