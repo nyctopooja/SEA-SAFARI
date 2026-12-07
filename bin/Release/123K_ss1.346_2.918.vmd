@@ -1,7 +1,0 @@
-color Display Background white
-display depthcue off
-mol default style {VDW 1.0 10.0}
-mol new /home/user/software/SEA-SAFARI/bin/Release/123K_ss1.346_2.918.xyz
-display rendermode GLSL
-display update
-display update ui
