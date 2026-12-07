@@ -5,8 +5,10 @@ Safari2.layout
 # Don't need any of the visual studio code stuff.
 *.vs*
 
-./venv
-./venv/*
+.venv
+.venv/*
+venv
+venv/*
 
 # Don't need anything in here, this compiles.
 obj/*
