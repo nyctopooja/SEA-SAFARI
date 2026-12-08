@@ -1,3 +1,4 @@
+
 #include "ion.h"
 
 #include "potentials.h" // needed for image effect on initial KE
@@ -16,13 +17,16 @@ void Ion::set_KE(double E0, double theta0, double phi0, double x, double y)
     reset();
     //Set the energy of the ion
     this->E0 = E0;
+    this->Theta0 = theta0;
+    this->Phi0 = phi0;
     //Attempt to thermalize the ion
     if (settings.ESIZE > 0)
     {
         thermaize_ion(*this);
     }
-    this->Theta0 = theta0;
-    this->Phi0 = phi0;
+    E0 = this->E0; 
+    theta0 = this->Theta0;
+    phi0 = this->Phi0;
 
     atom = &settings.ion;
     //TODO lookup table for atomic symbols...

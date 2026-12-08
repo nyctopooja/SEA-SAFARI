@@ -84,5 +84,17 @@ void thermaize(Site *site)
 
 void thermaize_ion(Ion &ion)
 {
+    double e_size = settings.ESIZE;
+    double a_size = settings.ASIZE;
+    double seed = settings.SEED * (ion.thermal_seed*settings.SEED);
 
+    temperature_rng.seed(seed);
+    if(e_size > 0){
+        std:normal_distribution<double> dist(ion.E0, e_size);
+        ion.E0 = dist(temperature_rng);
+        while(ion.E0 <= 0) ion.E0 - dist(temperature_rng);
+    }
+    
+    ion.Theta0 += a_size * (frand(temperature_rng) - 0.5);
+    ion.Phi0 += a_size * (frand(temperature_rng) - 0.5);
 }

@@ -86,9 +86,9 @@ public:
             lattice->out_of_mask++;
             return false;
         }
-        ion.set_KE(settings.E0, settings.THETA0, settings.PHI0, x, y);
         ion.index = index;
         ion.thermal_seed = index;
+        ion.set_KE(settings.E0, settings.THETA0, settings.PHI0, x, y);
         traj(ion, lattice, log, xyz, spot_detector, area_detector);
         return true;
     }

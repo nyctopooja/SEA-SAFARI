@@ -281,11 +281,11 @@ void AdaptiveGrid::adaptivegridscat(double xstart, double xstep, double xstop,
             if (lattice->mask.inside(x, y))
             {
                 Ion ion;
-                ion.set_KE(settings.E0, settings.THETA0, settings.PHI0, x, y);
                 ion.index = (*index) + 1;
                 *index = ion.index;
                 ion.weight = current_depth;
                 ion.thermal_seed = iter;
+                ion.set_KE(settings.E0, settings.THETA0, settings.PHI0, x, y);
                 traj(ion, lattice, log, xyz, spot_detector, area_detector);
                 *num = *num + 1;
                 if (ion.index)
